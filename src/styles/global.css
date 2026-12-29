@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-alabaster: #F4F4F2;
+  --color-panel: #FFFFFF;
+  --color-panel-muted: #F9F9F8;
+  --color-border-solid: #D4D4D8;
+  --color-ink: #18181B;
+  --color-ink-muted: #52525B;
+  --color-status-safe: #15803D;
+  --color-status-danger: #DC2626;
+  --color-status-standby: #D97706;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #F4F4F2;
+    color: #18181B;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Subtle technical grid background for telemetry readout bay */
+.telemetry-bay-grid {
+  background-image:
+    linear-gradient(to right, rgba(24, 24, 27, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(24, 24, 27, 0.04) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Tactile hardware rocker button depression */
+.tactile-btn {
+  transition: transform 80ms ease, background-color 120ms ease, border-color 120ms ease;
+}
+
+.tactile-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}

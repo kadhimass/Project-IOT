@@ -1,0 +1,90 @@
+---
+import { DEVICE_ID, MQTT_TOPICS } from '../config/mqtt';
+---
+
+<section
+  aria-labelledby="control-card-heading"
+  class="bg-white border border-[#D4D4D8] rounded-sm flex flex-col justify-between"
+>
+  <div>
+    <!-- Card Header -->
+    <div class="px-4 py-3 border-b border-[#D4D4D8] flex items-center justify-between bg-[#F9F9F8]">
+      <div class="flex items-center gap-2">
+        <span class="font-mono text-[11px] font-semibold text-[#52525B] tracking-wider">01 //</span>
+        <h2 id="control-card-heading" class="text-xs font-semibold uppercase tracking-wider text-[#18181B]">
+          Sakelar Sistem Keamanan
+        </h2>
+      </div>
+      <span class="font-mono text-[11px] text-[#52525B]">{DEVICE_ID}</span>
+    </div>
+
+    <!-- Card Body -->
+    <div class="p-4 sm:p-5 space-y-5">
+      <!-- Current Confirmed State Display -->
+      <div class="border border-[#D4D4D8] bg-[#F9F9F8] rounded-sm p-3.5 flex items-center justify-between gap-3">
+        <div>
+          <div class="font-mono text-[11px] uppercase tracking-wider text-[#52525B]">
+            Status Operasi Sistem
+          </div>
+          <div id="system-state-label" class="mt-1 font-mono text-base font-semibold text-[#D97706]">
+            STANDBY / OFF
+          </div>
+        </div>
+        <div
+          id="system-state-pill"
+          class="px-2.5 py-1 border border-[#D97706] bg-amber-50 text-[#D97706] font-mono text-xs font-semibold rounded-sm uppercase"
+        >
+          OFF
+        </div>
+      </div>
+
+      <!-- Tactile Hardware Rocker Control -->
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-medium text-[#52525B]">Kontrol Daya &amp; Deteksi Sensor</span>
+          <span id="control-feedback" class="font-mono text-[11px] text-[#52525B]">Siap</span>
+        </div>
+
+        <div
+          class="grid grid-cols-2 gap-1.5 p-1.5 bg-[#F4F4F2] border border-[#D4D4D8] rounded-sm"
+          role="group"
+          aria-label="Kontrol Sistem ON dan OFF"
+        >
+          <button
+            id="btn-system-on"
+            type="button"
+            data-command="ON"
+            aria-pressed="false"
+            class="tactile-btn cursor-pointer flex items-center justify-center gap-2 py-3 px-4 rounded-sm border border-[#D4D4D8] bg-white text-[#18181B] font-mono text-sm font-semibold hover:border-[#15803D] hover:text-[#15803D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#18181B] disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            <span id="led-on" class="w-2.5 h-2.5 rounded-full border border-[#D4D4D8] bg-[#E4E4E7]" aria-hidden="true"></span>
+            <span>AKTIF (ON)</span>
+          </button>
+
+          <button
+            id="btn-system-off"
+            type="button"
+            data-command="OFF"
+            aria-pressed="true"
+            class="tactile-btn cursor-pointer flex items-center justify-center gap-2 py-3 px-4 rounded-sm border border-[#D97706] bg-amber-50 text-[#D97706] font-mono text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#18181B] disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            <span id="led-off" class="w-2.5 h-2.5 rounded-full bg-[#D97706]" aria-hidden="true"></span>
+            <span>NONAKTIF (OFF)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MQTT Topic Footer -->
+  <div class="px-4 py-3 sm:px-5 border-t border-[#D4D4D8] bg-[#F9F9F8] space-y-1.5 font-mono text-[11px]">
+    <div class="flex items-center justify-between gap-2">
+      <span class="text-[#52525B]">PUBLISH TOPIC</span>
+      <span class="text-[#18181B] font-medium truncate">{MQTT_TOPICS.control}</span>
+    </div>
+    <div class="flex items-center justify-between gap-2">
+      <span class="text-[#52525B]">LAST PAYLOAD</span>
+      <span id="last-control-payload" class="text-[#18181B] font-semibold">—</span>
+    </div>
+  </div>
+</section>
